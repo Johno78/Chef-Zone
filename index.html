@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chef Zone | Gellings Isle of Man</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0d2438;
+    --navy-deep:#081826;
+    --teal:#0f7f7a;
+    --teal-light:#57b3ae;
+    --cream:#f6f3ec;
+    --steel:#d8d3c6;
+    --copper:#b8632f;
+    --copper-light:#e0925a;
+    --ink:#1c2a30;
+    --white:#ffffff;
+    --shadow: 0 12px 32px rgba(8,24,38,0.16);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3, .display{
+    font-family:'Barlow Condensed', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    font-weight:700;
+    margin:0;
+  }
+  .accent-serif{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    text-transform:none;
+    letter-spacing:0;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  /* ---------- knife-edge divider motif ---------- */
+  .knife-edge{
+    height:26px;
+    width:100%;
+    background:var(--cream);
+    clip-path: polygon(0 0, 4% 100%, 8% 0, 12% 100%, 16% 0, 20% 100%, 24% 0, 28% 100%, 32% 0, 36% 100%, 40% 0, 44% 100%, 48% 0, 52% 100%, 56% 0, 60% 100%, 64% 0, 68% 100%, 72% 0, 76% 100%, 80% 0, 84% 100%, 88% 0, 92% 100%, 96% 0, 100% 100%, 100% 0);
+  }
+  .knife-edge.navy-top{background:var(--navy);}
+  .knife-edge.flip{transform:rotate(180deg);}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    background:var(--navy-deep);
+    color:var(--steel);
+    font-size:0.78rem;
+    padding:8px 0;
+  }
+  .topbar .wrap{
+    max-width:1180px;margin:0 auto;padding:0 24px;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;
+  }
+  .topbar a{opacity:0.9;}
+  .topbar a:hover{opacity:1;color:var(--copper-light);}
+
+  /* ---------- header / nav ---------- */
+  header.site{
+    background:var(--navy);
+    color:var(--white);
+    position:sticky;top:0;z-index:50;
+    box-shadow:0 2px 14px rgba(0,0,0,0.18);
+  }
+  .nav-wrap{
+    max-width:1180px;margin:0 auto;padding:16px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+  }
+  .brand{
+    font-family:'Barlow Condensed', sans-serif;
+    font-weight:800;
+    font-size:1.6rem;
+    letter-spacing:0.04em;
+    display:flex;align-items:baseline;gap:8px;
+  }
+  .brand small{
+    font-family:'Inter',sans-serif;
+    font-weight:500;
+    text-transform:none;
+    font-size:0.62rem;
+    letter-spacing:0.06em;
+    color:var(--teal-light);
+  }
+  .crumbs{
+    font-size:0.78rem;
+    color:var(--steel);
+    display:flex;gap:8px;align-items:center;
+  }
+  .crumbs .sep{opacity:0.5;}
+  .crumbs .current{color:var(--copper-light);font-weight:600;}
+  nav.pill-links{display:flex;gap:10px;}
+  nav.pill-links a{
+    font-size:0.82rem;font-weight:600;
+    padding:9px 16px;border-radius:999px;
+    border:1px solid rgba(255,255,255,0.18);
+    transition:all .2s ease;
+  }
+  nav.pill-links a:hover{background:var(--teal);border-color:var(--teal);}
+  nav.pill-links a.cta{background:var(--copper);border-color:var(--copper);}
+  nav.pill-links a.cta:hover{background:var(--copper-light);}
+  @media (max-width:760px){ nav.pill-links{display:none;} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(ellipse at 82% 20%, rgba(15,127,122,0.35), transparent 55%),
+      linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 70%);
+    color:var(--white);
+    overflow:hidden;
+  }
+  .hero-wrap{
+    max-width:1180px;margin:0 auto;padding:88px 24px 96px;
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:center;
+  }
+  @media (max-width:900px){ .hero-wrap{grid-template-columns:1fr;padding:56px 24px 64px;} }
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--teal-light);
+    margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--copper);display:inline-block;}
+
+  .hero h1{
+    font-size:clamp(3rem, 7vw, 5.4rem);
+    line-height:0.92;
+    color:var(--white);
+  }
+  .hero h1 .line2{color:var(--teal-light);}
+  .hero p.lede{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:1.28rem;
+    line-height:1.5;
+    color:var(--steel);
+    max-width:46ch;
+    margin:24px 0 34px;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 26px;border-radius:2px;
+    font-weight:700;font-size:0.92rem;letter-spacing:0.02em;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary{background:var(--copper);color:var(--white);}
+  .btn-primary:hover{background:var(--copper-light);transform:translateY(-2px);box-shadow:0 10px 24px rgba(184,99,47,0.35);}
+  .btn-ghost{border:1px solid rgba(255,255,255,0.3);color:var(--white);}
+  .btn-ghost:hover{border-color:var(--teal-light);color:var(--teal-light);transform:translateY(-2px);}
+
+  .hero-stats{display:flex;gap:34px;margin-top:44px;flex-wrap:wrap;}
+  .hero-stats div{border-left:2px solid var(--copper);padding-left:14px;}
+  .hero-stats .num{font-family:'Barlow Condensed';font-size:2.1rem;font-weight:700;line-height:1;}
+  .hero-stats .lab{font-size:0.74rem;color:var(--steel);letter-spacing:0.03em;margin-top:4px;}
+
+  /* hero visual: plated icon grid */
+  .hero-visual{
+    position:relative;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  }
+  .hv-tile{
+    aspect-ratio:1;
+    border-radius:4px;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.1);
+  }
+  .hv-tile.pop{background:var(--teal);border-color:var(--teal);}
+  .hv-tile svg{width:46%;height:46%;stroke:var(--steel);}
+  .hv-tile.pop svg{stroke:var(--white);}
+  @media (max-width:900px){ .hero-visual{display:none;} }
+
+  /* ---------- section wraps ---------- */
+  .section{max-width:1180px;margin:0 auto;padding:64px 24px;}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:38px;flex-wrap:wrap;gap:16px;
+  }
+  .section-head h2{font-size:clamp(2rem,4vw,2.7rem);color:var(--navy);}
+  .section-head .kicker{
+    font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--copper);margin-bottom:8px;display:block;
+  }
+  .section-head p{font-size:0.95rem;color:#4b5b62;max-width:44ch;margin:10px 0 0;}
+
+  /* ---------- category grid ---------- */
+  .cat-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+  }
+  @media (max-width:900px){ .cat-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .cat-grid{grid-template-columns:1fr;} }
+
+  .cat-card{
+    background:var(--white);
+    border:1px solid #e6e1d4;
+    border-radius:6px;
+    padding:26px 24px 24px;
+    position:relative;
+    overflow:hidden;
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .cat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--teal);}
+  .cat-card .num{
+    position:absolute;top:14px;right:18px;
+    font-family:'Barlow Condensed';font-weight:700;font-size:2.4rem;
+    color:#efece2;
+  }
+  .cat-icon{
+    width:50px;height:50px;border-radius:50%;
+    background:var(--navy);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:18px;
+  }
+  .cat-icon svg{width:26px;height:26px;stroke:var(--teal-light);fill:none;stroke-width:1.6;}
+  .cat-card h3{font-size:1.32rem;color:var(--navy);margin-bottom:8px;letter-spacing:0.01em;}
+  .cat-card p{font-size:0.88rem;color:#5c6a70;line-height:1.5;margin:0 0 18px;min-height:44px;}
+  .cat-card .view{
+    font-size:0.78rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;
+    color:var(--copper);display:inline-flex;align-items:center;gap:6px;
+  }
+  .cat-card .view svg{width:14px;height:14px;transition:transform .2s ease;}
+  .cat-card:hover .view svg{transform:translateX(4px);}
+
+  /* featured strip */
+  .featured{
+    background:var(--navy);
+    color:var(--white);
+    padding:70px 0;
+    position:relative;
+  }
+  .featured-wrap{max-width:1180px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:0.9fr 1.1fr;gap:50px;align-items:center;}
+  @media (max-width:900px){.featured-wrap{grid-template-columns:1fr;}}
+  .featured h2{font-size:clamp(1.9rem,3.6vw,2.5rem);}
+  .featured .kicker{color:var(--teal-light);font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;display:block;margin-bottom:10px;}
+  .featured p{color:var(--steel);line-height:1.6;font-size:0.98rem;max-width:48ch;}
+  .badge-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;}
+  .badge{
+    border:1px solid rgba(255,255,255,0.18);
+    padding:9px 16px;border-radius:999px;font-size:0.8rem;color:var(--steel);
+    display:flex;align-items:center;gap:8px;
+  }
+  .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--copper);}
+
+  .rational-card{
+    background:linear-gradient(155deg, rgba(15,127,122,0.18), rgba(255,255,255,0.03));
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius:8px;padding:34px;
+  }
+  .rational-card .tag{color:var(--copper-light);font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;}
+  .rational-card h3{font-size:1.9rem;margin:10px 0 12px;}
+  .rational-card p{color:var(--steel);font-size:0.92rem;line-height:1.6;margin:0 0 22px;}
+
+  /* ---------- info band ---------- */
+  .info-band{background:var(--cream);}
+  .info-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+    border-top:1px solid #e2ddcf;border-bottom:1px solid #e2ddcf;
+  }
+  @media (max-width:820px){ .info-grid{grid-template-columns:1fr;} }
+  .info-cell{
+    padding:36px 32px;
+    border-right:1px solid #e2ddcf;
+  }
+  .info-cell:last-child{border-right:none;}
+  .info-cell .kicker{font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--copper);margin-bottom:10px;display:block;}
+  .info-cell h4{font-family:'Barlow Condensed';font-size:1.4rem;color:var(--navy);margin-bottom:10px;}
+  .info-cell p, .info-cell a{font-size:0.92rem;color:#4b5b62;line-height:1.7;}
+  .hours-table{width:100%;border-collapse:collapse;font-size:0.86rem;margin-top:4px;}
+  .hours-table td{padding:3px 0;color:#4b5b62;}
+  .hours-table td:last-child{text-align:right;font-weight:600;color:var(--navy);}
+
+  /* ---------- footer ---------- */
+  footer.site{background:var(--navy-deep);color:var(--steel);padding:44px 0 26px;}
+  .footer-wrap{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  .footer-wrap .brand{color:var(--white);font-size:1.2rem;}
+  .footer-links{display:flex;gap:20px;font-size:0.82rem;flex-wrap:wrap;}
+  .footer-links a:hover{color:var(--teal-light);}
+  .social{display:flex;gap:12px;}
+  .social a{
+    width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,0.2);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .social a:hover{border-color:var(--teal-light);color:var(--teal-light);}
+  .copyright{max-width:1180px;margin:26px auto 0;padding:20px 24px 0;border-top:1px solid rgba(255,255,255,0.08);font-size:0.76rem;color:#7b8a90;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>Free Delivery &nbsp;·&nbsp; Same day Collection &nbsp;·&nbsp; Enquire about Same day Delivery</span>
+    <span>Call <a href="tel:01624671200">01624 671200</a> &nbsp;|&nbsp; <a href="mailto:info@gellings.im">info@gellings.im</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="nav-wrap">
+    <div class="brand">GELLINGS <small>THE HAPPY HYGIENE &amp; HOSPITALITY PEOPLE</small></div>
+    <div class="crumbs">
+      <a href="https://www.gellings.im/prod_cat/index.shtml">Catalogue</a>
+      <span class="sep">/</span>
+      <a href="https://www.gellings.im/prod_cat/C_mini-shops-_56.asp">Mini Shops</a>
+      <span class="sep">/</span>
+      <span class="current">Chef Zone</span>
+    </div>
+    <nav class="pill-links">
+      <a href="https://www.gellings.im/">Home</a>
+      <a href="https://www.gellings.im/offers.asp">Offers</a>
+      <a href="https://www.gellings.im/page_493071.asp" class="cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-wrap">
+    <div>
+      <span class="eyebrow">Mini Shops — Professional Kitchen Supply</span>
+      <h1>CHEF<br><span class="line2">ZONE</span></h1>
+      <p class="lede">Everything a professional kitchen needs, from the first knife cut to the last plate out — <span class="accent-serif">sourced, stocked and delivered across the Isle of Man.</span></p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://www.gellings.im/prod_cat/C_catering-accessories-_209.asp">Browse Chef Zone</a>
+        <a class="btn btn-ghost" href="#categories">See all categories ↓</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="num">9</div><div class="lab">Product categories</div></div>
+        <div><div class="num">01624</div><div class="lab">671200 — trade orders</div></div>
+        <div><div class="num">M–F</div><div class="lab">8.30am dispatch daily</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hv-tile pop"><svg viewBox="0 0 24 24"><path d="M6 2v20M6 2c0 3 2 3 2 6s-2 3-2 6M18 2v8a4 4 0 0 1-4 4v8" stroke-linecap="round"/></svg></div>
+      <div class="hv-tile"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg></div>
+      <div class="hv-tile"><svg viewBox="0 0 24 24"><path d="M4 20l14-14M15 3l6 6-4 4-6-6z"/></svg></div>
+      <div class="hv-tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 3"/></svg></div>
+      <div class="hv-tile pop"><svg viewBox="0 0 24 24"><path d="M4 4h16v4H4zM4 20h16v-4H4z"/><path d="M8 8v12M16 8v12"/></svg></div>
+      <div class="hv-tile"><svg viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg></div>
+    </div>
+  </div>
+</section>
+<div class="knife-edge"></div>
+
+<section class="section" id="categories">
+  <div class="section-head">
+    <div>
+      <span class="kicker">Shop by category</span>
+      <h2>Nine ways into the kitchen</h2>
+      <p>From gastronorms to garnish, chefs' whites to sharpened steel — the full Chef Zone range, organised the way a kitchen actually runs.</p>
+    </div>
+  </div>
+
+  <div class="cat-grid">
+
+    <a class="cat-card" href="https://www.gellings.im/prod_cat/C_storage-and-gastronorms_61.asp">
+      <span class="num">01</span>
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="1"/><path d="M3 7l2-4h14l2 4"/></svg></div>
+      <h3>Storage &amp; Gastronorms</h3>
+      <p>Gastronorm pans, lids and shelving built for cold rooms, prep lines and service pass.</p>
+      <span class="view">View products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="cat-card" href="https://www.gellings.im/prod_cat/C_chefs-clothing_63.asp">
+      <span class="num">02</span>
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M8 4l4-1 4 1 3 3-3 2v11H5V9L2 7z"/></svg></div>
+      <h3>Chefs Clothing</h3>
+      <p>Jackets, aprons and hats designed for long shifts on a hot line.</p>
+      <span class="view">View products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="cat-card" href="https://www.gellings.im/prod_cat/C_kitchen-utensils_86.asp">
+      <span class="num">03</span>
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M4 3l6 6M8 3l-2 2 6 6M15 9l6 6-3 3-6-6M15 9l-3-3 3-3 3 3z"/></svg></div>
+      <h3>Kitchen Utensils</h3>
+      <p>Tongs, whisks, spatulas and the small tools every station relies on.</p>
+      <span class="view">View products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="cat-card" href="https://www.gellings.im/prod_cat/C_kitchen-knives_157.asp">
+      <span class="num">04</span>
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M2 21l9-9M11 12L21 3l-4 8-6 1z"/></svg></div>
+      <h3>Kitchen Knives</h3>
+      <p>Chef's, boning and paring knives, plus steels and sharpening kit.</p>
+      <span class="view">View products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="cat-card" href="https://www.gellings.im/prod_cat/C_day-lables-_185.asp">
+      <span class="num">05</span>
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M3 5h13l5 7-5 7H3z"/><circle cx="8" cy="12" r="1.4"/></svg></div>
+      <h3>Day Labels</h3>
+      <p>Colour-coded dissolvable and removable labels for HACCP-compliant rotation.</p>
+      <span class="view">View products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="cat-card" href="https://www.gellings.im/prod_cat/C_catering-accessories-_209.asp">
+      <span class="num">06</span>
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 4v16M4 8h16"/></svg></div>
+      <h3>Catering Accessories</h3>
+      <p>The everyday extras that keep a busy catering operation moving.</p>
+      <span class="view">View products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="cat-card" href="https://www.gellings.im/prod_cat/C_cookware_375.asp">
+      <span class="num">07</span>
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M4 13h-3M23 13h-3"/></svg></div>
+      <h3>Cookware</h3>
+      <p>Pots, pans and bakeware ready for gas, induction or combi ovens.</p>
+      <span class="view">View products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="cat-card" href="https://www.gellings.im/prod_cat/C_kitchen-cleaning-_379.asp">
+      <span class="num">08</span>
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></div>
+      <h3>Kitchen Cleaning</h3>
+      <p>Sanitisers and surface cleaners rated for high-turnover food environments.</p>
+      <span class="view">View products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="cat-card" href="https://www.gellings.im/prod_cat/C_rational_390.asp">
+      <span class="num">09</span>
+      <div class="cat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></div>
+      <h3>Rational</h3>
+      <p>Combi-steamer systems and genuine parts from the Rational range.</p>
+      <span class="view">View products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+  </div>
+</section>
+
+<section class="featured">
+  <div class="featured-wrap">
+    <div>
+      <span class="kicker">Featured range</span>
+      <h2>Rational combi-steamers, on-Island</h2>
+      <p>Full commercial kitchen appliances backed by Gellings' local stock, servicing and trade know-how — no shipping delays, no guesswork.</p>
+      <div class="badge-row">
+        <span class="badge">Trade accounts welcome</span>
+        <span class="badge">Local stock</span>
+        <span class="badge">Same day collection</span>
+      </div>
+    </div>
+    <div class="rational-card">
+      <span class="tag">Chef Zone / Rational</span>
+      <h3>Built for service, not just spec sheets</h3>
+      <p>From single-site cafés to full hotel kitchens, we help Isle of Man caterers spec the right combi and keep it running — talk to the team before you buy.</p>
+      <a class="btn btn-primary" href="https://www.gellings.im/prod_cat/C_rational_390.asp">Explore Rational range</a>
+    </div>
+  </div>
+</section>
+<div class="knife-edge navy-top flip"></div>
+
+<section class="info-band">
+  <div class="info-grid">
+    <div class="info-cell">
+      <span class="kicker">Get in touch</span>
+      <h4>How to contact us</h4>
+      <p>Call <a href="tel:01624671200">01624 671200</a><br>Email <a href="mailto:info@gellings.im">info@gellings.im</a></p>
+      <p style="margin-top:14px;">Trade and catering enquiries welcome — ask about setting up an account.</p>
+    </div>
+    <div class="info-cell">
+      <span class="kicker">Where we are</span>
+      <h4>Visit or collect</h4>
+      <p>Unit 4 Kirby Farm Industrial Estate,<br>Vicarage Road, Braddan,<br>Isle of Man, IM4 4LA</p>
+    </div>
+    <div class="info-cell">
+      <span class="kicker">Opening hours</span>
+      <h4>When we're open</h4>
+      <table class="hours-table">
+        <tr><td>Monday – Thursday</td><td>8.30am – 5pm</td></tr>
+        <tr><td>Friday</td><td>8.30am – 3pm</td></tr>
+        <tr><td>Saturday – Sunday</td><td>Closed</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="footer-wrap">
+    <div class="brand">GELLINGS</div>
+    <div class="footer-links">
+      <a href="https://www.gellings.im/">Home</a>
+      <a href="https://www.gellings.im/page_493027.asp">About</a>
+      <a href="https://www.gellings.im/offers.asp">Offers</a>
+      <a href="https://www.gellings.im/page_493071.asp">Contact</a>
+      <a href="https://www.gellings.im/prod_cat/C_mini-shops-_56.asp">Mini Shops</a>
+    </div>
+    <div class="social">
+      <a href="https://www.facebook.com/Gellings1965/" aria-label="Facebook">f</a>
+      <a href="https://www.twitter.com/gellings_iom/" aria-label="Twitter">x</a>
+    </div>
+  </div>
+  <div class="copyright">© Copyright Gellings — The Happy Hygiene &amp; Hospitality People. Isle of Man.</div>
+</footer>
+
+</body>
+</html>
